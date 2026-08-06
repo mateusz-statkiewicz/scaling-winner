@@ -208,7 +208,7 @@ def print_board(board):
         print()
 
 def main():
-    board = load_board("sudoku.csv")
+    board = load_board("data/sudoku.csv")
     
     print("Plansza wejściowa:")
     print_board(board)
