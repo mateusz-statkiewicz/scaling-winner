@@ -1,10 +1,10 @@
 import csv
 
 
-def load_board(transactions):
+def load_board(filename):
     board = []
 
-    with open(transactions, encoding="utf-8", newline="") as file:
+    with open(filename, encoding="utf-8", newline="") as file:
         reader = csv.reader(file)
 
         for row in reader:
@@ -207,16 +207,18 @@ def print_board(board):
 
         print()
 
-
-board = load_board("transactions.csv")
-
-print("Plansza wejściowa:")
-print_board(board)
-
-if not is_board_valid(board):
-    print("\nPlansza wejściowa jest niepoprawna.")
-elif solve(board):
-    print("\nRozwiązanie:")
+def main():
+    board = load_board("sudoku.csv")
+    
+    print("Plansza wejściowa:")
     print_board(board)
-else:
-    print("\nTo Sudoku nie ma rozwiązania.")
+    
+    if not is_board_valid(board):
+        print("\nPlansza wejściowa jest niepoprawna.")
+    elif solve(board):
+        print("\nRozwiązanie:")
+        print_board(board)
+    else:
+        print("\nTo Sudoku nie ma rozwiązania.")
+if __name__ == "__main__":
+    main()
